@@ -16,7 +16,7 @@
 >
 > This is an unofficial adaptation based on the Cobblemon Team's work. It is not an official Cobblemon release, and the port is not endorsed by the team. Back up worlds before trying it.
 >
-> **1.8.4 integration draft:** this branch is under review. The existing provenance and validation documents describe the earlier public 1.8.2 port and have not yet been updated for 1.8.4.
+> **1.8.4 integration draft:** this branch is under review. The [1.8.4 provenance and integration review](docs/26.3-1.8.4-provenance-and-integration.md) records the current evidence and remaining distribution questions. The older detailed validation and component inventory documents describe the public 1.8.2 port.
 
 | Minecraft | Mod loader | Java | Status |
 | :--- | :--- | :--- | :--- |
@@ -85,6 +85,6 @@ The port keeps Cobblemon's original Pokémon sound mappings. If you have audio y
 
 Bug reports are most useful with the Minecraft, Fabric and port versions, steps to reproduce, and the relevant log or crash report. For visual issues, include a screenshot when possible. Avoid including account details or private files.
 
-The original project was created by the [Cobblemon Team and its contributors](https://gitlab.com/cable-mc/cobblemon). This draft is based on upstream 1.8.4 commit `b79dbcca802e10fb7eda89c568a874f7891a2d28`; the upstream project's work and asset notices remain in the repository. The [provenance review](docs/26.3-provenance-review.md) and [third-party component inventory](docs/26.3-third-party-inventory.md) require an update for 1.8.4 before distributing builds.
+The original project was created by the [Cobblemon Team and its contributors](https://gitlab.com/cable-mc/cobblemon). This draft is based on upstream 1.8.4 commit `b79dbcca802e10fb7eda89c568a874f7891a2d28`; the upstream project's work and asset notices remain in the repository. See the [1.8.4 provenance review](docs/26.3-1.8.4-provenance-and-integration.md) and [third-party component inventory](docs/26.3-third-party-inventory.md) before distributing builds.
 
 Source code is covered by the repository's [MPL 2.0 license](LICENSE). Pokémon models and other assets can carry separate terms; consult their individual license files and the [Cobblemon Assets license](https://gitlab.com/cable-mc/cobblemon-assets/-/blob/master/LICENSE). Third-party libraries retain their own licenses.
