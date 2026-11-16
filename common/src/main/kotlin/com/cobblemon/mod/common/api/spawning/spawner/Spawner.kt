@@ -217,7 +217,7 @@ interface Spawner {
 
         val (centerChunkX, centerChunkZ) = Pair(SectionPos.blockToSectionCoord(centerPos.x), SectionPos.blockToSectionCoord(centerPos.z))
         // if the chunk isn't loaded, we don't want to go further & we don't want the getChunk function below to load/create the chunk.
-        if (!world.areEntitiesLoaded(ChunkPos.asLong(centerChunkX, centerChunkZ))) return null
+        if (!world.areEntitiesLoaded(ChunkPos.pack(centerChunkX, centerChunkZ))) return null
 
         val chunk = world.getChunk(centerChunkX, centerChunkZ, ChunkStatus.FULL) ?: return null
 
@@ -236,7 +236,7 @@ interface Spawner {
             }
         }
         val targetY = validY ?: return null
-        val newBaseY = (targetY - (area.height / 2)).coerceIn(world.minBuildHeight, world.maxBuildHeight)
+        val newBaseY = (targetY - (area.height / 2)).coerceIn(world.minY, world.maxY)
         val minPos = world.squeezeWithinBounds(BlockPos(area.baseX, newBaseY, area.baseZ))
         val maxPos = world.squeezeWithinBounds(BlockPos(area.baseX + area.length, newBaseY + area.height, area.baseZ + area.width))
 

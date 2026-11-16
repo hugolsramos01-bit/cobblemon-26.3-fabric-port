@@ -13,6 +13,7 @@ import com.cobblemon.mod.common.Environment
 import com.cobblemon.mod.common.util.server
 import net.minecraft.client.Minecraft
 import net.minecraft.core.RegistryAccess
+import net.minecraft.core.HolderLookup
 import net.minecraft.core.registries.BuiltInRegistries
 
 /**
@@ -20,9 +21,22 @@ import net.minecraft.core.registries.BuiltInRegistries
  * Used when as a fallback when manually encoding/decoding registry-backed values (e.g., items, predicates).
  */
 object RegistryAccessResolver {
+    private val operationAccess = ThreadLocal<HolderLookup.Provider>()
     private val builtInAccess: RegistryAccess by lazy { RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY) }
 
-    fun getAccess(): RegistryAccess {
+    /** Use the packet's registries on Netty threads and restore any enclosing operation. */
+    fun <T> withAccess(access: HolderLookup.Provider, action: () -> T): T {
+        val previous = operationAccess.get()
+        operationAccess.set(access)
+        return try {
+            action()
+        } finally {
+            if (previous == null) operationAccess.remove() else operationAccess.set(previous)
+        }
+    }
+
+    fun getAccess(): HolderLookup.Provider {
+        operationAccess.get()?.let { return it }
         try {
             Cobblemon.implementation
         } catch (e: UninitializedPropertyAccessException) {

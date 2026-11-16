@@ -32,7 +32,7 @@ import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.core.registries.Registries
 import net.minecraft.network.chat.Component
 import net.minecraft.network.chat.MutableComponent
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import net.minecraft.util.ExtraCodecs
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.Items
@@ -41,10 +41,10 @@ import net.minecraft.world.level.levelgen.structure.Structure
 import kotlin.jvm.optionals.getOrNull
 
 data class DexEvolutionDisplay(
-    val fromSpecies: ResourceLocation,
+    val fromSpecies: Identifier,
     val fromForm: String,
     val fromAspects: Set<String>,
-    val toSpecies: ResourceLocation,
+    val toSpecies: Identifier,
     val toForm: String,
     val toAspects: Set<String>,
     val requirements: List<DexEvolutionRequirementDisplay>,
@@ -79,7 +79,7 @@ fun getToolTipHeaderIcon(evolution: Evolution): DexEvolutionRequirementDisplay? 
 
 fun getToolTipHeaderIcon(itemInteractionEvolution: ItemInteractionEvolution): CobblemonDexEvolutionRequirementDisplay? {
     val item = itemInteractionEvolution.requiredContext.items.orElse(null)?.firstOrNull()?.value() ?: return null
-    return CobblemonDexEvolutionRequirementDisplay(item, lang("ui.pokedex.evolution.item_interact.tooltip", item.description.plainCopy().green()))
+    return CobblemonDexEvolutionRequirementDisplay(item, lang("ui.pokedex.evolution.item_interact.tooltip", Component.translatable(item.descriptionId).green()))
 }
 
 fun getToolTipHeaderIcon(tradeEvolution: TradeEvolution): CobblemonDexEvolutionRequirementDisplay {
@@ -96,7 +96,7 @@ fun getToolTipHeaderIcon(tradeEvolution: TradeEvolution): CobblemonDexEvolutionR
 
 fun resolveRequirementData(requirement: Requirement): DexEvolutionRequirementDisplay? {
     val icon = requirement.pokedexIcon?.let {
-        RegistryAccessResolver.getAccess().registryOrThrow(Registries.ITEM).get(it)
+        BuiltInRegistries.ITEM.getValue(it)
     }
 
     val tooltip = requirement.pokedexTooltip?.let {
@@ -159,7 +159,7 @@ fun buildBattleCriticalHitsRequirement(battleCriticalHitsRequirement: BattleCrit
     return CobblemonDexEvolutionRequirementDisplay(icon, tooltip)
 }
 
-private fun tagDisplayName(registry: String, id: ResourceLocation): MutableComponent {
+private fun tagDisplayName(registry: String, id: Identifier): MutableComponent {
     return Component.translatableWithFallback("tag.$registry.${id.namespace}.${id.path.replace('/', '.')}", prettifyPath(id.path))
 }
 
@@ -260,7 +260,7 @@ fun buildHeldItemRequirement(heldItemRequirement: HeldItemRequirement): DexEvolu
         val id = tag.location()
         val fallback = id.path.substringAfterLast('/').split('_').joinToString(" ") { part -> part.replaceFirstChar(Char::titlecase) }
         Component.translatableWithFallback("tag.item.${id.namespace}.${id.path.replace('/', '.')}", fallback)
-    }.orElseGet { item.description.plainCopy() }
+    }.orElseGet { Component.translatable(item.descriptionId) }
     val tooltip = lang("ui.pokedex.requirement.held_item.tooltip", itemComponent.green())
 
     return CobblemonDexEvolutionRequirementDisplay(item, tooltip)
@@ -326,7 +326,7 @@ fun buildMoveTypeRequirement(moveTypeRequirement: MoveTypeRequirement): DexEvolu
 
 fun buildOwnerHoldsItemRequirement(ownerHoldsItemRequirement: OwnerHoldsItemRequirement): DexEvolutionRequirementDisplay? {
     val item = ownerHoldsItemRequirement.itemCondition.items.orElse(null)?.firstOrNull()?.value() ?: return null
-    val tooltip = lang("ui.pokedex.requirement.owner_held_item.tooltip", item.description.plainCopy().green())
+    val tooltip = lang("ui.pokedex.requirement.owner_held_item.tooltip", Component.translatable(item.descriptionId).green())
 
     return CobblemonDexEvolutionRequirementDisplay(item, tooltip)
 }
@@ -354,7 +354,7 @@ fun buildPokemonPropertiesRequirement(pokemonPropertiesRequirement: PokemonPrope
 fun buildPropertyRangeRequirement(propertyRangeRequirement: PropertyRangeRequirement): DexEvolutionRequirementDisplay? {
     val provider = SpeciesFeatures.getFeature(propertyRangeRequirement.feature) as? IntSpeciesFeatureProvider ?: return null
     val displayName = provider.display?.name?.takeIf { it.isNotBlank() }?.asTranslated()?.green() ?: return null
-    val icon = provider.itemPoints.keys.firstOrNull()?.let { BuiltInRegistries.ITEM.get(it) } ?: Items.NAME_TAG
+    val icon = provider.itemPoints.keys.firstOrNull()?.let { BuiltInRegistries.ITEM.getValue(it) } ?: Items.NAME_TAG
 
     val range = propertyRangeRequirement.range
     val tooltip = lang(
@@ -455,7 +455,7 @@ fun buildWeatherRequirement(weatherRequirement: WeatherRequirement): DexEvolutio
     val tooltip: MutableComponent
 
     if (weatherRequirement.isThundering == true) {
-        icon = Items.LIGHTNING_ROD
+        icon = Items.LIGHTNING_ROD.weathering().unaffected()
         tooltip = lang("ui.pokedex.requirement.weather.tooltip.thundering")
     } else {
         icon = Items.WATER_BUCKET

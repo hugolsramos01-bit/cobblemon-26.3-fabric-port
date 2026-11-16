@@ -14,6 +14,7 @@ import com.cobblemon.mod.common.api.storage.player.PlayerInstancedDataStoreType
 import net.minecraft.server.MinecraftServer
 import net.minecraft.world.level.storage.LevelResource
 import java.io.File
+import java.io.IOException
 import java.nio.file.Path
 import java.util.UUID
 
@@ -52,39 +53,37 @@ abstract class FileBasedPlayerDataStoreBackend<T : InstancedPlayerData>(
         val playerFile = filePath(uuid)
         val playerFileOld = filePath(uuid, OLD_FILE_EXTENSION)
         playerFile.parentFile.mkdirs()
-        val loadFallback: () -> T = {
-            playerFile.delete()
-            if (playerFileOld.exists() && playerFileOld.length() > 0L) {
-                try {
-                    var result = loadFunction(playerFileOld)
-                    playerFileOld.copyTo(playerFile)
-                    Cobblemon.LOGGER.debug("Loaded .old {} for {}", subfolder, uuid)
-                    result
-                } catch (e: Exception) {
-                    Cobblemon.LOGGER.error("Failed to load .old $subfolder for $uuid due to ${e.message}. Data is lost")
-                    Cobblemon.LOGGER.error(e)
-                    playerFileOld.delete()
-                    defaultData.invoke(uuid).also(::save)
-                }
-            }
-            else {
-                Cobblemon.LOGGER.error(".old File $subfolder for $uuid is corrupt or missing. Data is lost")
-                playerFileOld.delete()
-                defaultData.invoke(uuid).also(::save)
-            }
+        if (!playerFile.exists() && !playerFileOld.exists()) {
+            return defaultData.invoke(uuid).also(::save).also { it.initialize() }
         }
-        return if (playerFile.exists() && playerFile.length() > 0L) {
-            try {
+        if (playerFile.exists() && playerFile.length() > 0L) {
+            val primary = try {
                 loadFunction(playerFile)
             }
             catch (e: Exception) {
                 Cobblemon.LOGGER.warn("Failed to load $subfolder for $uuid due to ${e.message}")
                 Cobblemon.LOGGER.warn(e)
-                loadFallback()
+                null
             }
-        } else {
-            loadFallback()
-        }.also { it.initialize() }
+            if (primary != null) return primary.also { it.initialize() }
+        }
+
+        if (!playerFileOld.exists() || playerFileOld.length() == 0L) {
+            throw IOException("Cannot load $subfolder for $uuid: no readable primary file or backup; existing files were preserved")
+        }
+        val result = try {
+            loadFunction(playerFileOld)
+        } catch (e: Exception) {
+            throw IOException("Cannot load $subfolder for $uuid: primary file and backup could not be read; existing files were preserved", e)
+        }
+        if (playerFile.exists()) {
+            val preserved = File(playerFile.parentFile, "${playerFile.name}.corrupt-${UUID.randomUUID()}")
+            playerFile.copyTo(preserved)
+            Cobblemon.LOGGER.warn("Preserved unreadable {} for {} at {}", subfolder, uuid, preserved)
+        }
+        playerFileOld.copyTo(playerFile, overwrite = true)
+        Cobblemon.LOGGER.warn("Recovered {} for {} from .old", subfolder, uuid)
+        return result.also { it.initialize() }
     }
 
     @JvmOverloads

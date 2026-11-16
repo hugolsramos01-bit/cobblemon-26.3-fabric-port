@@ -58,8 +58,8 @@ fun describePokemonProperties(properties: PokemonProperties): MutableComponent? 
 
     val heldItemDescriptor = properties.heldItem?.let { heldItem ->
         val itemId = heldItem.substringBefore('[').trim().asIdentifierDefaultingNamespace()
-        val item = BuiltInRegistries.ITEM.get(itemId)
-        if (item == Items.AIR) null else lang("ui.pokedex.requirement.properties.held_item", item.description.plainCopy().green())
+        val item = BuiltInRegistries.ITEM.getValue(itemId)
+        if (item == Items.AIR) null else lang("ui.pokedex.requirement.properties.held_item", Component.translatable(item.descriptionId).green())
     }
 
     if (descriptors.isEmpty() && heldItemDescriptor == null) {
