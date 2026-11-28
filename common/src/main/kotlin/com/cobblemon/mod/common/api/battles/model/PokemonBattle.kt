@@ -532,6 +532,7 @@ open class PokemonBattle(
     }
 
     fun stop() {
+        if (ended) return
         writeShowdownAction(">forcetie") // This will terminate the Showdown connection
         end()
     }
