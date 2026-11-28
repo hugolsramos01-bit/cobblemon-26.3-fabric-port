@@ -12,6 +12,13 @@ public final class CobblemonMigrationClientGameTest implements FabricClientGameT
     @Override
     public void runTest(ClientGameTestContext context) {
         String focus = System.getProperty("cobblemon.gametest.focus", "");
+        if (focus.equals("gilded-chest")) {
+            try (var world = context.worldBuilder().create()) {
+                world.getConnection().waitForChunksRender();
+                CobblemonGildedChestClientGameTest.verify(context);
+            }
+            return;
+        }
         if (focus.equals("starter-scrollbar")) {
             // The dedicated starter screen entrypoint owns this focus.
             return;
