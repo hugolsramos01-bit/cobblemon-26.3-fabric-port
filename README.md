@@ -81,6 +81,10 @@ Client GameTests open a Minecraft window and use disposable test worlds. Individ
 
 The port keeps Cobblemon's original Pokémon sound mappings. If you have audio you are permitted to use, the optional [ambient sound pack guide](docs/custom-pokemon-ambience.md) explains how to add it for Pokémon in the world. It does not include or download audio files.
 
+## Related community ports
+
+[Asymmetric Battles API](https://github.com/hugolsramos01-bit/asymmetric-battles-26.3-port) and [Cobblemon Raid Dens](https://github.com/hugolsramos01-bit/cobblemon-raiddens-26.3-fabric-port) have experimental Fabric 26.3 source ports in development. Check their individual requirements and validation notes before using them together.
+
 ## Contributing & credits
 
 Bug reports are most useful with the Minecraft, Fabric and port versions, steps to reproduce, and the relevant log or crash report. For visual issues, include a screenshot when possible. Avoid including account details or private files.
