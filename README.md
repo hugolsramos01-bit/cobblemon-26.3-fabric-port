@@ -83,7 +83,7 @@ The port keeps Cobblemon's original Pokémon sound mappings. If you have audio y
 
 ## Related community ports
 
-[Asymmetric Battles API](https://github.com/hugolsramos01-bit/asymmetric-battles-26.3-port) and [Cobblemon Raid Dens](https://github.com/hugolsramos01-bit/cobblemon-raiddens-26.3-fabric-port) have experimental Fabric 26.3 source ports in development. Check their individual requirements and validation notes before using them together.
+[RCT API](https://github.com/hugolsramos01-bit/rctapi-26.3-fabric-port), [Asymmetric Battles API](https://github.com/hugolsramos01-bit/asymmetric-battles-26.3-port), and [Cobblemon Raid Dens](https://github.com/hugolsramos01-bit/cobblemon-raiddens-26.3-fabric-port) have experimental Fabric 26.3 source ports in development. Check their individual licenses, requirements, and validation notes before using them together.
 
 ## Contributing & credits
 
