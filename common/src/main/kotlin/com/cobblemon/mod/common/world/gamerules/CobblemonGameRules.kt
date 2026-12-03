@@ -27,5 +27,6 @@ object CobblemonGameRules {
     val SHINY_STARTERS: GameRule<Boolean> = Cobblemon.implementation.registerGameRule(Identifier.fromNamespaceAndPath("cobblemon", "do_shiny_starters"), GameRuleCategory.MISC, false)
     @JvmField
     val HEALERS_HEAL_PC: GameRule<Boolean> = Cobblemon.implementation.registerGameRule(Identifier.fromNamespaceAndPath("cobblemon", "healers_heal_pc"), GameRuleCategory.MISC, false)
-
+    @JvmField
+    val DO_POKEMON_PREDATION: GameRule<Boolean> = Cobblemon.implementation.registerGameRule(Identifier.fromNamespaceAndPath("cobblemon", "do_pokemon_predation"), GameRuleCategory.MOBS, true)
 }

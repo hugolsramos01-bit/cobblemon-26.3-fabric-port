@@ -74,6 +74,24 @@ import net.minecraft.world.level.ClipContext;
 
 /** Server-side smoke checks for the registrations that must survive a fresh 26.3 bootstrap. */
 public final class CobblemonBootstrapGameTest implements CustomTestMethodInvoker {
+    @GameTest(maxTicks = 600)
+    public void cobblemonBrewingStandProducesPotions(GameTestHelper context) {
+        var relative = new BlockPos(1, 1, 1);
+        context.setBlock(relative, net.minecraft.world.level.block.Blocks.BREWING_STAND.defaultBlockState());
+        var stand = (net.minecraft.world.level.block.entity.BrewingStandBlockEntity)
+            context.getLevel().getBlockEntity(context.absolutePos(relative));
+        if (stand == null) throw new AssertionError("Brewing stand block entity was not created");
+        stand.setItem(0, new ItemStack(CobblemonItems.MEDICINAL_BREW));
+        stand.setItem(1, new ItemStack(CobblemonItems.MEDICINAL_BREW));
+        stand.setItem(3, new ItemStack(CobblemonItems.ORAN_BERRY));
+        stand.setItem(4, new ItemStack(Items.BLAZE_POWDER));
+        context.succeedWhen(() -> {
+            context.assertTrue(stand.getItem(0).is(CobblemonItems.POTION), "First bottle did not brew into a Potion");
+            context.assertTrue(stand.getItem(1).is(CobblemonItems.POTION), "Second bottle did not brew into a Potion");
+            context.assertTrue(stand.getItem(3).isEmpty(), "Brewing must consume the Oran Berry");
+        });
+    }
+
     @GameTest
     public void cobblemonContentIsRegistered(GameTestHelper context) {
         assertRegisteredItem("cobblemon:poke_ball");
@@ -658,7 +676,10 @@ public final class CobblemonBootstrapGameTest implements CustomTestMethodInvoker
         }
         var battle = BattleRegistry.getBattleByParticipatingPlayer(player);
         if (battle == null || wildPokemon.getBattleId() == null) {
-            throw new AssertionError("Hitting the wild Pokémon with the battle projectile did not start a battle");
+            throw new AssertionError("Hitting the wild Pokémon with the battle projectile did not start a battle; projectile="
+                    + projectile.position() + ", velocity=" + projectile.getDeltaMovement() + ", removed=" + projectile.isRemoved()
+                    + ", target=" + wildPokemon.position() + ", targetBattle=" + wildPokemon.getBattleId()
+                    + ", targetCanBattle=" + wildPokemon.canBattle(player));
         }
         try {
             if (!battle.getActor(player).getPokemonList().get(0).getUuid().equals(leader.getUuid())) {

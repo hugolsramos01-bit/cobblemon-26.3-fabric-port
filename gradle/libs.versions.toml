@@ -17,6 +17,7 @@ moddev = "1.0.11"
 molang = "1.1.20"
 jei-api = "31.9.0.58"
 jei-neoforge-api = "19.22.1.316"
+appleskin-api = "mc1.21-3.0.5"
 
 # Graal
 graal = "25.4.4.1.1"
@@ -32,7 +33,7 @@ mod-menu = "21.0.0"
 c2me-fabric = "0.3.0+alpha.0.320+1.21.1"
 
 # NeoForge
-neoforge = "21.1.182"
+neoforge = "21.1.195"
 neo-kotlin-for-forge = "5.10.0"
 debugutils-forge = "1.21.1-1.0.9-neoforge"
 c2me-neoforge = "0.3.0+alpha.0.73+1.21.1"
@@ -83,6 +84,7 @@ jei-fabric = { group = "mezz.jei", name = "jei-26.3-fabric", version.ref = "jei-
 fabric-debugutils = { group = "maven.modrinth", name = "debugutils", version.ref = "debugutils-fabric"}
 mod-menu = { group = "com.terraformersmc", name = "modmenu", version.ref = "mod-menu" }
 c2me-fabric = { group = "maven.modrinth", name = "c2me-fabric", version.ref = "c2me-fabric" }
+appleskin-api-fabric = { group = "squeek.appleskin", name = "appleskin-fabric", version.ref = "appleskin-api" }
 
 # NeoForge
 neoforge-api = { group = "net.neoforged", name = "neoforge", version.ref = "neoforge" }
@@ -90,6 +92,7 @@ neo-kotlin-forge = { group = "thedarkcolour", name = "kotlinforforge-neoforge", 
 neoforge-debugutils = { group = "maven.modrinth", name = "debugutils", version.ref = "debugutils-forge"}
 jei-neoforge = { group = "mezz.jei", name = "jei-1.21.1-neoforge", version.ref = "jei-neoforge-api"}
 c2me-neoforge = { group = "maven.modrinth", name = "c2me-neoforge", version.ref = "c2me-neoforge" }
+appleskin-api-neoforge = { group = "squeek.appleskin", name = "appleskin-neoforge", version.ref = "appleskin-api" }
 
 # Data Storage
 mongo-driver-core = { group = "org.mongodb", name = "mongodb-driver-core", version.ref = "mongo" }

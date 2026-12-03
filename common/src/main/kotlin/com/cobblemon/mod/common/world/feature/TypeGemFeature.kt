@@ -8,6 +8,7 @@
 
 package com.cobblemon.mod.common.world.feature
 
+import com.cobblemon.mod.common.Cobblemon
 import com.cobblemon.mod.common.CobblemonBlocks.TYPE_GEM_CORE
 import com.cobblemon.mod.common.CobblemonBlocks.typeGemBlocks
 import com.cobblemon.mod.common.block.TypeGemCoreBlock
@@ -54,7 +55,9 @@ class TypeGemFeature(val state: BlockState) : Feature {
 
         // Trigger forced growth with clusters
         val coreBlock = coreState.block as TypeGemCoreBlock
-        coreBlock.forceGrow(worldGenLevel, origin, random, 0.5f)
+        repeat(Cobblemon.config.typeGemInitialExpansionCycles) {
+            coreBlock.expand(worldGenLevel, origin, random, true)
+        }
 
         // println("[TypeGemFeature] Placed ${gemId.path} at $chosenPos")
         return true

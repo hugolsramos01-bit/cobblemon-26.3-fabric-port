@@ -16,6 +16,7 @@ import com.cobblemon.mod.common.api.cooking.Seasonings
 import com.cobblemon.mod.common.api.data.DataProvider
 import com.cobblemon.mod.common.api.data.DataRegistry
 import com.cobblemon.mod.common.api.data.ServerJsonDataRegistry
+import com.cobblemon.mod.common.util.adapters.RegistryAccessResolver
 import com.cobblemon.mod.common.api.dialogue.Dialogues
 import com.cobblemon.mod.common.api.events.CobblemonEvents
 import com.cobblemon.mod.common.api.fishing.PokeRods
@@ -178,15 +179,17 @@ object CobblemonDataProvider : DataProvider {
         override fun onResourceManagerReload(manager: ResourceManager) {
             // Check for a server running, this is due to the create a world screen triggering datapack reloads, these are fine to happen as many times as needed as players may be in the process of adding their datapacks.
             val reloadAllowed = server()?.isReady != true
-            registries
-                .filter { it.type == PackType.SERVER_DATA && (reloadAllowed || it in reloadableRegistries) }
-                .forEach {
-                    if (it is ServerJsonDataRegistry<*>) {
-                        it.reload(manager, registryAccess)
-                    } else {
-                        it.reload(manager)
+            RegistryAccessResolver.withAccess(registryAccess) {
+                registries
+                    .filter { it.type == PackType.SERVER_DATA && (reloadAllowed || it in reloadableRegistries) }
+                    .forEach {
+                        if (it is ServerJsonDataRegistry<*>) {
+                            it.reload(manager, registryAccess)
+                        } else {
+                            it.reload(manager)
+                        }
                     }
-                }
+            }
         }
     }
 }

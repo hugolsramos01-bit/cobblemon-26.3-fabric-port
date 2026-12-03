@@ -5,13 +5,12 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
-
 package com.cobblemon.mod.common.mixin;
 
 import static com.cobblemon.mod.common.datafixer.CobblemonSchemas.VERSION_KEY;
 
 import com.cobblemon.mod.common.datafixer.CobblemonSchemas;
-import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.datafix.DataFixTypes;
 import net.minecraft.world.level.chunk.storage.SimpleRegionStorage;
@@ -24,22 +23,15 @@ import org.spongepowered.asm.mixin.injection.At;
 public class ChunkStorageMixin {
     @Shadow @Final private DataFixTypes dataFixType;
 
-    //Modifies the NBT returned by the vanilla upgradeChunkTag to also incorporate cobblemon fixup stuff
-    @ModifyExpressionValue(
+    // Vanilla skips its data fixer for current-version chunks. Cobblemon's
+    // independent schema can still need an upgrade in that case.
+    @ModifyReturnValue(
         method = "upgradeChunkTag(Lnet/minecraft/nbt/CompoundTag;ILnet/minecraft/nbt/CompoundTag;I)Lnet/minecraft/nbt/CompoundTag;",
-        at = @At(
-            value = "INVOKE",
-            target = "Lnet/minecraft/util/datafix/DataFixTypes;update(Lcom/mojang/datafixers/DataFixer;Lnet/minecraft/nbt/CompoundTag;II)Lnet/minecraft/nbt/CompoundTag;"
-        )
+        at = @At("RETURN")
     )
-    public CompoundTag cobblemon$doChunkFix(
-        CompoundTag vanillaFixed
-    ) {
-        // SimpleRegionStorage now serves chunk and entity data; apply this migration only to chunks.
-        if (this.dataFixType != DataFixTypes.CHUNK) {
-            return vanillaFixed;
-        }
-        int curVersion = vanillaFixed.getIntOr(VERSION_KEY, 0);
-        return DataFixTypes.CHUNK.update(CobblemonSchemas.getDATA_FIXER(), vanillaFixed, curVersion, CobblemonSchemas.DATA_VERSION);
+    private CompoundTag cobblemon$upgradeChunkData(CompoundTag chunk) {
+        if (this.dataFixType != DataFixTypes.CHUNK) return chunk;
+        int currentVersion = chunk.getIntOr(VERSION_KEY, 0);
+        return DataFixTypes.CHUNK.update(CobblemonSchemas.getDATA_FIXER(), chunk, currentVersion, CobblemonSchemas.DATA_VERSION);
     }
 }

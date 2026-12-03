@@ -15,6 +15,8 @@
 > **Community port · Work in progress**
 >
 > This is an unofficial adaptation based on the Cobblemon Team's work. It is not an official Cobblemon release, and the port is not endorsed by the team. Back up worlds before trying it.
+>
+> **1.8.4 integration draft:** this branch is under review. The [1.8.4 provenance and integration review](docs/26.3-1.8.4-provenance-and-integration.md) records the current evidence and remaining distribution questions. The older detailed validation and component inventory documents describe the public 1.8.2 port.
 
 | Minecraft | Mod loader | Java | Status |
 | :--- | :--- | :--- | :--- |
@@ -32,7 +34,7 @@ Use an installation dedicated to this port. For multiplayer, every player and th
 
 1. Install **Minecraft Java 26.3** and **Fabric Loader 0.19.5 or newer** for 26.3 in your launcher.
 2. Use **Java 25** for the instance and add a compatible **Fabric API** for 26.3. The build below was validated with Fabric API `0.161.0+26.3`.
-3. Put the installable Cobblemon Fabric JAR in the instance's `mods` folder. If there is no release available yet, [build it from source](#build-from-source).
+3. Put the [experimental dev.1 Cobblemon Fabric JAR](https://github.com/hugolsramos01-bit/cobblemon-26.3-fabric-port/releases/tag/cobblemon-1.8.4-26.3-dev.1) in the instance's `mods` folder, or [build it from source](#build-from-source).
 4. Start the game and create a test world. For a dedicated server, install matching Fabric, Fabric API, and Cobblemon versions on the server as well.
 
 The `releaseJar` build includes the runtime libraries it packages, including Fabric Language Kotlin. JEI, Mod Menu and other addons are optional; compatibility varies by version.
@@ -50,7 +52,7 @@ Some gameplay changes go beyond the version migration and may differ from upstre
 
 ## Project status
 
-The tested Fabric revision passed common tests, **34 server GameTests**, the client GameTest suite, access widener validation and a release build. The built JAR also initialized a separate Fabric client and started a dedicated server outside Gradle. The user confirmed the optional ambient-sound flow in game. These checks cover selected scenarios and do not establish compatibility with every addon, graphics device or multiplayer setup.
+The private 1.8.4 integration passed common tests and 73 required server GameTests with selected addons, as well as a client GameTest run. A player also tested a copy of an existing world. On 2 December 2026 the public candidate built its release JAR and passed its own client GameTest, including real battle turns, capture, interface controls, riding and Pokédex checks. That client run tested the development runtime. The resulting JAR (`SHA-256 ab2ac676f447b4afddf83999609ec89c350909bde72fc9561e8af79d33ea7c15`) also started a new loopback-only dedicated server outside Gradle with Fabric API 0.162.0+26.3 and stopped cleanly; no player connected. An external client installation and complete artifact provenance still need verification. These checks cover selected scenarios and do not establish compatibility with every addon, graphics device or multiplayer setup.
 
 **Still to check:** two authenticated players together, wider addon compatibility and the remaining third-party distribution notices. NeoForge and TBCS are outside the current port scope. See the [review brief](docs/26.3-review-brief.md) and [validation guide](docs/26.3-validation.md) for details.
 
@@ -79,10 +81,14 @@ Client GameTests open a Minecraft window and use disposable test worlds. Individ
 
 The port keeps Cobblemon's original Pokémon sound mappings. If you have audio you are permitted to use, the optional [ambient sound pack guide](docs/custom-pokemon-ambience.md) explains how to add it for Pokémon in the world. It does not include or download audio files.
 
+## Related community ports
+
+[RCT API](https://github.com/hugolsramos01-bit/rctapi-26.3-fabric-port), [Radical Cobblemon Trainers](https://github.com/hugolsramos01-bit/rctmod-26.3-fabric-port), [Asymmetric Battles API](https://github.com/hugolsramos01-bit/asymmetric-battles-26.3-port), [Cobblemon Raid Dens](https://github.com/hugolsramos01-bit/cobblemon-raiddens-26.3-fabric-port), [Mega Showdown](https://github.com/hugolsramos01-bit/mega-showdown-26.3-fabric-port), and [Aventura](https://github.com/hugolsramos01-bit/cobblemon-aventura-26.3-public) have experimental Fabric 26.3 ports in development. The [community port index](https://github.com/hugolsramos01-bit/cobblemon-26.3-ecosystem) brings their current status together. Check each project's license, requirements, and validation notes before using them together.
+
 ## Contributing & credits
 
 Bug reports are most useful with the Minecraft, Fabric and port versions, steps to reproduce, and the relevant log or crash report. For visual issues, include a screenshot when possible. Avoid including account details or private files.
 
-The original project was created by the [Cobblemon Team and its contributors](https://gitlab.com/cable-mc/cobblemon). This port is based on upstream commit `7511facebce13cc86706d49ae7ebab515e862fc8`; the upstream project's work and asset notices remain in the repository. See the [provenance review](docs/26.3-provenance-review.md) and [third-party component inventory](docs/26.3-third-party-inventory.md) before redistributing builds.
+The original project was created by the [Cobblemon Team and its contributors](https://gitlab.com/cable-mc/cobblemon). This draft is based on upstream 1.8.4 commit `b79dbcca802e10fb7eda89c568a874f7891a2d28`; the upstream project's work and asset notices remain in the repository. See the [1.8.4 provenance review](docs/26.3-1.8.4-provenance-and-integration.md) and [third-party component inventory](docs/26.3-third-party-inventory.md) before distributing builds.
 
 Source code is covered by the repository's [MPL 2.0 license](LICENSE). Pokémon models and other assets can carry separate terms; consult their individual license files and the [Cobblemon Assets license](https://gitlab.com/cable-mc/cobblemon-assets/-/blob/master/LICENSE). Third-party libraries retain their own licenses.

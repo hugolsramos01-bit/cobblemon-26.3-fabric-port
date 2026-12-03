@@ -164,7 +164,8 @@ class HealingMachineBlockEntity(
         this.currentUser = compoundTag.read(DataKeys.HEALER_MACHINE_USER, UUIDUtil.CODEC).orElse(null)
         // Older worlds stored this field as a compound mapping party index to ball ID.
         // Keep reading it while the current list format remains the write format.
-        val legacyPokeBalls = compoundTag.read(DataKeys.HEALER_MACHINE_POKEBALLS, CompoundTag.CODEC).orElse(null)
+        val storedPokeBalls = compoundTag.read(DataKeys.HEALER_MACHINE_POKEBALLS, Codec.either(CompoundTag.CODEC, Codec.STRING.listOf())).orElse(null)
+        val legacyPokeBalls = storedPokeBalls?.left()?.orElse(null)
         if (legacyPokeBalls != null) {
             legacyPokeBalls.keySet().forEach { key ->
                 val actualIndex = key.toIntOrNull() ?: return@forEach
@@ -172,7 +173,7 @@ class HealingMachineBlockEntity(
                 val pokeBall = PokeBalls.getPokeBall(identifier)
                 if (pokeBall != null) this.pokeBalls[actualIndex] = pokeBall
             }
-        } else compoundTag.listOrEmpty(DataKeys.HEALER_MACHINE_POKEBALLS, Codec.STRING).forEach { entry ->
+        } else storedPokeBalls?.right()?.orElse(emptyList())?.forEach { entry ->
             val separator = entry.indexOf(':')
             if (separator <= 0 || separator == entry.lastIndex) return@forEach
             val actualIndex = entry.substring(0, separator).toIntOrNull() ?: return@forEach

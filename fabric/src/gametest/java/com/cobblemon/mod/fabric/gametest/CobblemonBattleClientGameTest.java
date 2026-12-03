@@ -274,6 +274,21 @@ public final class CobblemonBattleClientGameTest {
                     && gui.getCurrentActionSelection() instanceof BattleGeneralActionSelection, 400);
             context.takeScreenshot("cobblemon-26.3-battle-root");
             System.out.println("[Cobblemon GameTest] Real wild battle reached an actionable client GUI");
+            context.waitFor(client -> CobblemonClient.INSTANCE.getBattleOverlay().getOpacity() == 1.0
+                    && com.cobblemon.mod.common.client.keybind.keybinds.PartySendBinding.INSTANCE.canAction(), 200);
+            context.computeOnClient(client -> {
+                var battle = CobblemonClient.INSTANCE.getBattle();
+                var gui = (BattleGUI) client.gui.screen();
+                var binding = com.cobblemon.mod.common.client.keybind.keybinds.PartySendBinding.INSTANCE;
+                var key = com.cobblemon.mod.common.client.keybind.CurrentKeyAccessorKt.boundKey(binding);
+                if (key.getType() != InputConstants.Type.KEYBOARD) throw new AssertionError("Expected a keyboard binding for this fixture");
+                if (!gui.keyPressed(new net.minecraft.client.input.KeyEvent(key.getValue(), 0, 0)) || !battle.getMinimised()) {
+                    throw new AssertionError("Configured battle key did not minimise the active battle");
+                }
+                battle.setMinimised(false);
+                return null;
+            });
+            System.out.println("[Cobblemon GameTest] Configured keyboard shortcut minimised the active battle");
             verifyLogToggle(context);
             verifyBattleResize(context);
             context.computeOnClient(client -> {

@@ -155,7 +155,7 @@ dependencies {
         bundle(it)
         runtimeOnly(it)
     }
-
+    compileOnly(variantOf(libs.appleskin.api.fabric) { classifier("api") })
 }
 
 val prepareDistributionLibraries by tasks.registering(NestableJarGenerationTask::class) {
@@ -179,7 +179,7 @@ val releaseJar by tasks.registering(Jar::class) {
 
 tasks.register<Sync>("prepareMultiplayerDistribution") {
     group = "distribution"
-    description = "Stages the installable mod and optional client mods for modpacks."
+    description = "Stages the installable mod and optional client mods for private packs."
     dependsOn(releaseJar)
     into(layout.buildDirectory.dir("multiplayerDistribution"))
     from(releaseJar.flatMap { it.archiveFile }) { into("shared") }

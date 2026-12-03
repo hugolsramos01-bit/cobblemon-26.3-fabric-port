@@ -33,6 +33,9 @@
     ],
     "lambdynlights:initializer": [
       "com.cobblemon.mod.common.compat.lambdynamiclights.LambDynamicLightsInitializer"
+    ],
+    "appleskin": [
+      "com.cobblemon.mod.fabric.client.integration.appleskin.AppleSkinClientEventHandler"
     ]
   },
   "mixins": [

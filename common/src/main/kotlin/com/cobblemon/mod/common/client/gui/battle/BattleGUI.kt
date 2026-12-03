@@ -26,9 +26,11 @@ import com.cobblemon.mod.common.client.render.drawScaledText
 import com.cobblemon.mod.common.net.messages.server.battle.RemoveSpectatorPacket
 import com.cobblemon.mod.common.util.battleLang
 import com.cobblemon.mod.common.util.cobblemonResource
+import com.mojang.blaze3d.platform.InputConstants
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.gui.screens.Screen
+import net.minecraft.client.input.KeyEvent
 
 class BattleGUI : Screen(battleLang("gui.title")), CobblemonRenderable {
     companion object {
@@ -188,14 +190,12 @@ class BattleGUI : Screen(battleLang("gui.title")), CobblemonRenderable {
         return super.mouseDragged(event, deltaX, deltaY)
     }
 
-    override fun charTyped(event: net.minecraft.client.input.CharacterEvent): Boolean {
-    val chr = event.codepointAsString().first()
-    val modifiers = 0
-
-        if (chr.toString().equals(PartySendBinding.boundKey().displayName.string, ignoreCase = true) && CobblemonClient.battleOverlay.opacity == BattleOverlay.MAX_OPACITY && PartySendBinding.canAction()) {
+    override fun keyPressed(event: KeyEvent): Boolean {
+        val boundKey = PartySendBinding.boundKey()
+        if (boundKey.type == InputConstants.Type.KEYBOARD && event.key() == boundKey.value && CobblemonClient.battleOverlay.opacity == BattleOverlay.MAX_OPACITY && PartySendBinding.canAction()) {
             return minimizeBattle()
         }
-        return super.charTyped(event)
+        return super.keyPressed(event)
     }
 
     override fun mouseClicked(event: net.minecraft.client.input.MouseButtonEvent, doubleClick: Boolean): Boolean {
@@ -203,7 +203,8 @@ class BattleGUI : Screen(battleLang("gui.title")), CobblemonRenderable {
     val mouseY = event.y()
     val button = event.button()
 
-        if (button == PartySendBinding.boundKey().value && CobblemonClient.battleOverlay.opacity == BattleOverlay.MAX_OPACITY && PartySendBinding.canAction()) {
+        val boundKey = PartySendBinding.boundKey()
+        if (boundKey.type == InputConstants.Type.MOUSE && button == boundKey.value && CobblemonClient.battleOverlay.opacity == BattleOverlay.MAX_OPACITY && PartySendBinding.canAction()) {
             return minimizeBattle()
         }
 
