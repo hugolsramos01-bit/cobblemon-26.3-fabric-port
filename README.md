@@ -52,7 +52,7 @@ Some gameplay changes go beyond the version migration and may differ from upstre
 
 ## Project status
 
-The private 1.8.4 integration passed common tests and 73 required server GameTests with selected addons, as well as a client GameTest run. A player also tested a copy of an existing world. The cleaned public candidate still needs its own complete release and provenance verification. These checks cover selected scenarios and do not establish compatibility with every addon, graphics device or multiplayer setup.
+The private 1.8.4 integration passed common tests and 73 required server GameTests with selected addons, as well as a client GameTest run. A player also tested a copy of an existing world. On 2 December 2026 the public candidate also built its release JAR and passed its own client GameTest, including real battle turns, capture, interface controls, riding and Pokédex checks. That client run tested the development runtime; it was not an external launcher test of the release JAR. The cleaned public candidate still needs complete artifact and provenance verification. These checks cover selected scenarios and do not establish compatibility with every addon, graphics device or multiplayer setup.
 
 **Still to check:** two authenticated players together, wider addon compatibility and the remaining third-party distribution notices. NeoForge and TBCS are outside the current port scope. See the [review brief](docs/26.3-review-brief.md) and [validation guide](docs/26.3-validation.md) for details.
 
@@ -83,7 +83,7 @@ The port keeps Cobblemon's original Pokémon sound mappings. If you have audio y
 
 ## Related community ports
 
-[RCT API](https://github.com/hugolsramos01-bit/rctapi-26.3-fabric-port), [Asymmetric Battles API](https://github.com/hugolsramos01-bit/asymmetric-battles-26.3-port), and [Cobblemon Raid Dens](https://github.com/hugolsramos01-bit/cobblemon-raiddens-26.3-fabric-port) have experimental Fabric 26.3 source ports in development. Check their individual licenses, requirements, and validation notes before using them together.
+[RCT API](https://github.com/hugolsramos01-bit/rctapi-26.3-fabric-port), [Radical Cobblemon Trainers](https://github.com/hugolsramos01-bit/rctmod-26.3-fabric-port), [Asymmetric Battles API](https://github.com/hugolsramos01-bit/asymmetric-battles-26.3-port), and [Cobblemon Raid Dens](https://github.com/hugolsramos01-bit/cobblemon-raiddens-26.3-fabric-port) have experimental Fabric 26.3 source ports in development. The [community port index](https://github.com/hugolsramos01-bit/cobblemon-26.3-ecosystem) brings their current status together. Check each project's license, requirements, and validation notes before using them together.
 
 ## Contributing & credits
 
