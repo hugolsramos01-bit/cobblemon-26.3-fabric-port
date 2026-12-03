@@ -83,7 +83,7 @@ The port keeps Cobblemon's original Pokémon sound mappings. If you have audio y
 
 ## Related community ports
 
-[RCT API](https://github.com/hugolsramos01-bit/rctapi-26.3-fabric-port), [Radical Cobblemon Trainers](https://github.com/hugolsramos01-bit/rctmod-26.3-fabric-port), [Asymmetric Battles API](https://github.com/hugolsramos01-bit/asymmetric-battles-26.3-port), and [Cobblemon Raid Dens](https://github.com/hugolsramos01-bit/cobblemon-raiddens-26.3-fabric-port) have experimental Fabric 26.3 source ports in development. The [community port index](https://github.com/hugolsramos01-bit/cobblemon-26.3-ecosystem) brings their current status together. Check each project's license, requirements, and validation notes before using them together.
+[RCT API](https://github.com/hugolsramos01-bit/rctapi-26.3-fabric-port), [Radical Cobblemon Trainers](https://github.com/hugolsramos01-bit/rctmod-26.3-fabric-port), [Asymmetric Battles API](https://github.com/hugolsramos01-bit/asymmetric-battles-26.3-port), [Cobblemon Raid Dens](https://github.com/hugolsramos01-bit/cobblemon-raiddens-26.3-fabric-port), [Mega Showdown](https://github.com/hugolsramos01-bit/mega-showdown-26.3-fabric-port), and [Aventura](https://github.com/hugolsramos01-bit/cobblemon-aventura-26.3-public) have experimental Fabric 26.3 ports in development. The [community port index](https://github.com/hugolsramos01-bit/cobblemon-26.3-ecosystem) brings their current status together. Check each project's license, requirements, and validation notes before using them together.
 
 ## Contributing & credits
 
