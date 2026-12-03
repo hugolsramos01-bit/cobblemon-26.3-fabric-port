@@ -34,7 +34,7 @@ Use an installation dedicated to this port. For multiplayer, every player and th
 
 1. Install **Minecraft Java 26.3** and **Fabric Loader 0.19.5 or newer** for 26.3 in your launcher.
 2. Use **Java 25** for the instance and add a compatible **Fabric API** for 26.3. The build below was validated with Fabric API `0.161.0+26.3`.
-3. Put the installable Cobblemon Fabric JAR in the instance's `mods` folder. If there is no release available yet, [build it from source](#build-from-source).
+3. Put the [experimental dev.1 Cobblemon Fabric JAR](https://github.com/hugolsramos01-bit/cobblemon-26.3-fabric-port/releases/tag/cobblemon-1.8.4-26.3-dev.1) in the instance's `mods` folder, or [build it from source](#build-from-source).
 4. Start the game and create a test world. For a dedicated server, install matching Fabric, Fabric API, and Cobblemon versions on the server as well.
 
 The `releaseJar` build includes the runtime libraries it packages, including Fabric Language Kotlin. JEI, Mod Menu and other addons are optional; compatibility varies by version.
