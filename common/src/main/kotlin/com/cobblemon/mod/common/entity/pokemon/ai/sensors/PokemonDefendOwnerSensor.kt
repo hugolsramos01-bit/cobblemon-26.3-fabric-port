@@ -21,11 +21,11 @@ import net.minecraft.world.entity.ai.sensing.Sensor
 
 class DefendOwnerSensor : Sensor<PokemonEntity>(10) {
 
-    override fun requires() = setOf(CobblemonMemories.NEAREST_VISIBLE_ATTACKER)
+    override fun requires() = setOf(CobblemonMemories.NEAREST_VISIBLE_ATTACKER, MemoryModuleType.NEAREST_VISIBLE_LIVING_ENTITIES)
 
     override fun doTick(world: ServerLevel, entity: PokemonEntity) {
         val owner = entity.owner ?: return
-        entity.brain.getMemory(MemoryModuleType.NEAREST_VISIBLE_LIVING_ENTITIES).ifPresent { visibleMobs ->
+        entity.brain.getMemorySafely(MemoryModuleType.NEAREST_VISIBLE_LIVING_ENTITIES).ifPresent { visibleMobs ->
             setNearestAttacker(entity, visibleMobs, owner)
         }
     }

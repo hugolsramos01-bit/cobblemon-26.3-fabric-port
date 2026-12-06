@@ -17,6 +17,7 @@ import com.cobblemon.mod.common.entity.pokemon.ai.tasks.DefendOwnerTask
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.ai.behavior.BehaviorControl
 import net.minecraft.world.entity.ai.memory.MemoryModuleType
+import net.minecraft.world.entity.ai.sensing.SensorType
 
 class DefendOwnerTaskConfig : SingleTaskConfig {
 
@@ -33,8 +34,10 @@ class DefendOwnerTaskConfig : SingleTaskConfig {
     ): BehaviorControl<in LivingEntity>? {
         behaviourConfigurationContext.addMemories(
             MemoryModuleType.ATTACK_TARGET,
+            MemoryModuleType.NEAREST_VISIBLE_LIVING_ENTITIES,
             CobblemonMemories.NEAREST_VISIBLE_ATTACKER,
         )
+        behaviourConfigurationContext.addSensors(SensorType.NEAREST_LIVING_ENTITIES)
 
         return WrapperLivingEntityTask(
             DefendOwnerTask.create(),
